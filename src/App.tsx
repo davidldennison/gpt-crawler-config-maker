@@ -267,13 +267,21 @@ export const defaultConfig: Config = ${JSON.stringify(config, null, 2)};`
 
     // Simulate connection test
     setTimeout(() => {
-      setBackendSetup(prev => ({ ...prev!, isConnected: true }))
+      setBackendSetup(prev => ({ 
+        serverUrl: prev?.serverUrl || '',
+        apiKey: prev?.apiKey || '',
+        isConnected: true 
+      }))
       toast.success('Backend connection successful!')
     }, 1500)
   }
 
   const disconnectBackend = () => {
-    setBackendSetup(prev => ({ ...prev!, isConnected: false }))
+    setBackendSetup(prev => ({ 
+      serverUrl: prev?.serverUrl || '',
+      apiKey: prev?.apiKey || '',
+      isConnected: false 
+    }))
     toast.info('Disconnected from backend')
   }
 
@@ -538,7 +546,11 @@ export const defaultConfig: Config = ${JSON.stringify(config, null, 2)};`
                       id="serverUrl"
                       placeholder="https://your-server.com:3000"
                       value={backendSetup?.serverUrl || ''}
-                      onChange={(e) => setBackendSetup(prev => ({ ...prev!, serverUrl: e.target.value }))}
+                      onChange={(e) => setBackendSetup(prev => ({ 
+                        serverUrl: e.target.value,
+                        apiKey: prev?.apiKey || '',
+                        isConnected: prev?.isConnected || false
+                      }))}
                     />
                   </div>
                   <div>
@@ -548,7 +560,11 @@ export const defaultConfig: Config = ${JSON.stringify(config, null, 2)};`
                       type="password"
                       placeholder="your-secure-api-key"
                       value={backendSetup?.apiKey || ''}
-                      onChange={(e) => setBackendSetup(prev => ({ ...prev!, apiKey: e.target.value }))}
+                      onChange={(e) => setBackendSetup(prev => ({ 
+                        serverUrl: prev?.serverUrl || '',
+                        apiKey: e.target.value,
+                        isConnected: prev?.isConnected || false
+                      }))}
                     />
                   </div>
                   
